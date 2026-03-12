@@ -1,141 +1,433 @@
-.page {
-  --background: #fafafa;
-  --foreground: #fff;
-
-  --text-primary: #000;
-  --text-secondary: #666;
-
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
-
-  display: flex;
+/* HERO */
+.hero {
+  position: relative;
   min-height: 100vh;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
   justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
+  overflow: hidden;
+  padding-top: 80px;
 }
 
-.main {
-  display: flex;
-  min-height: 100vh;
-  width: 100%;
+.heroBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.sunGlow {
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 800px;
+  height: 800px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,160,32,0.15) 0%, rgba(240,96,32,0.08) 40%, transparent 70%);
+  animation: pulse 6s ease-in-out infinite;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(232,160,32,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232,160,32,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  padding-top: 6rem;
+  padding-bottom: 12rem;
+  animation: fadeUp 0.9s ease forwards;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(232,160,32,0.1);
+  border: 1px solid rgba(232,160,32,0.3);
+  padding: 0.4rem 1rem;
+  margin-bottom: 2rem;
+}
+
+.heroTitle {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 10vw, 9rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  color: var(--white);
+  margin-bottom: 2rem;
   max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
 }
 
-.intro {
+.heroTitle em {
+  font-style: normal;
+  color: var(--gold);
+  -webkit-text-stroke: 0;
+}
+
+.heroSub {
+  font-size: 1.1rem;
+  color: var(--white-muted);
+  max-width: 480px;
+  line-height: 1.7;
+  margin-bottom: 3rem;
+}
+
+.heroCtas {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
-}
-
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
-}
-
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
-}
-
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.ctas {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
-}
-
-.ctas a {
-  display: flex;
-  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
   align-items: center;
+}
+
+.statsBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(26,26,24,0.95);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(232,160,32,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 2rem;
+  z-index: 1;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0 3rem;
+}
+
+.statNum {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.statLabel {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--white-muted);
+}
+
+.statDivider {
+  width: 1px;
   height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
-  cursor: pointer;
-  width: fit-content;
+  background: rgba(232,160,32,0.2);
+  flex-shrink: 0;
+}
+
+/* BUTTONS */
+.btnPrimary {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--black);
+  padding: 1rem 2rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+.btnPrimary:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(232,160,32,0.3);
+}
+
+.btnGhost {
+  display: inline-block;
+  color: var(--white);
   font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.3);
+  transition: color 0.3s, border-color 0.3s;
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
+.btnGhost:hover {
+  color: var(--gold);
+  border-color: var(--gold);
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+/* SHARED */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
 }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
+.sectionHead {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.sectionTag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  letter-spacing: 0.01em;
+  color: var(--white);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.05;
+}
+
+/* WHY */
+.why {
+  padding: 8rem 0;
+}
+
+.whyGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5px;
+  background: rgba(232,160,32,0.15);
+  border: 1px solid rgba(232,160,32,0.15);
+}
+
+.whyCard {
+  background: var(--dark);
+  padding: 2.5rem 2rem;
+  transition: background 0.3s;
+}
+
+.whyCard:hover {
+  background: var(--dark-2);
+}
+
+.whyIcon {
+  font-size: 1.8rem;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 1.5rem;
+}
+
+.whyCard h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: 0.03em;
+  color: var(--white);
+  margin-bottom: 0.75rem;
+}
+
+.whyCard p {
+  font-size: 0.875rem;
+  color: var(--white-muted);
+  line-height: 1.7;
+}
+
+/* HOW */
+.how {
+  padding: 8rem 0;
+  background: var(--dark);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  position: relative;
+}
+
+.step {
+  padding: 2rem;
+  position: relative;
+}
+
+.stepNum {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  color: rgba(232,160,32,0.2);
+  line-height: 1;
+  margin-bottom: 1rem;
+  transition: color 0.3s;
+}
+
+.step:hover .stepNum {
+  color: var(--gold);
+}
+
+.stepLine {
+  position: absolute;
+  top: 2rem;
+  right: -1px;
+  width: 1px;
+  height: 40px;
+  background: rgba(232,160,32,0.2);
+}
+
+.step h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: 0.03em;
+  color: var(--white);
+  margin-bottom: 0.75rem;
+}
+
+.step p {
+  font-size: 0.875rem;
+  color: var(--white-muted);
+  line-height: 1.7;
+}
+
+/* TESTIMONIALS */
+.testimonials {
+  padding: 8rem 0;
+}
+
+.testGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.testCard {
+  background: var(--dark-2);
+  border: 1px solid rgba(232,160,32,0.1);
+  padding: 2.5rem;
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+.testCard:hover {
+  border-color: rgba(232,160,32,0.3);
+  transform: translateY(-4px);
+}
+
+.testText {
+  font-size: 0.95rem;
+  color: var(--white-muted);
+  line-height: 1.8;
+  margin-bottom: 2rem;
+  font-style: italic;
+}
+
+.testAuthor {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.testAvatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.testAuthor strong {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--white);
+  margin-bottom: 0.15rem;
+}
+
+.testAuthor span {
+  font-size: 0.78rem;
+  color: var(--white-muted);
+}
+
+/* CTA SECTION */
+.ctaSection {
+  padding: 4rem 0 8rem;
+}
+
+.ctaBox {
+  position: relative;
+  background: var(--dark-2);
+  border: 1px solid rgba(232,160,32,0.25);
+  padding: 5rem 4rem;
+  text-align: center;
+  overflow: hidden;
+}
+
+.ctaSun {
+  position: absolute;
+  top: -50%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,160,32,0.12) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.ctaBox h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  letter-spacing: 0.01em;
+  color: var(--white);
+  margin-bottom: 1.25rem;
+  position: relative;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 1.25rem;
+}
+
+.ctaBox p {
+  color: var(--white-muted);
+  font-size: 1rem;
+  margin-bottom: 2.5rem;
+  position: relative;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .whyGrid { grid-template-columns: repeat(2, 1fr); }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .stepLine { display: none; }
+}
+
+@media (max-width: 768px) {
+  .statsBar {
+    flex-wrap: wrap;
+    gap: 1.5rem;
   }
-
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
-  }
+  .statDivider { display: none; }
+  .testGrid { grid-template-columns: 1fr; }
+  .ctaBox { padding: 3rem 2rem; }
 }
 
 @media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
-  }
-
-  .intro {
-    gap: 16px;
-  }
-
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
-  }
-
-  .page {
-    --background: #000;
-    --foreground: #000;
-
-    --text-primary: #ededed;
-    --text-secondary: #999;
-
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
-  }
+  .whyGrid { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; }
+  .heroContent { padding-top: 4rem; padding-bottom: 14rem; }
 }
